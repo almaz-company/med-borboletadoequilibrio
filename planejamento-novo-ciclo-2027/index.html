@@ -409,6 +409,17 @@
 #execucao .steps{margin-top:8px!important}
 }
 @media (max-height:760px){#plano .step p{font-size:12.5px;line-height:1.4}#plano .step{padding:10px 16px!important}#plano .steps{margin-top:14px!important}#plano .heading{margin-bottom:4px}}
+.top-actions{position:fixed;top:18px;right:22px;z-index:60;display:flex;gap:8px}
+.top-actions .pdf-btn{position:static;border:1px solid var(--fg);cursor:pointer}
+.pdf-btn.ghost{background:transparent;color:var(--fg)}
+.toc-pop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
+.toc-pop[hidden]{display:none}
+.toc-box{background:var(--card);border:1px solid var(--line);width:min(560px,90vw);max-height:84vh;overflow:auto}
+.toc-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-faint)}
+.toc-head button{background:none;border:0;color:var(--fg);font-size:16px;cursor:pointer}
+.toc-list a{display:flex;gap:16px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14px}
+.toc-list a span{font-family:var(--display);font-size:19px;color:var(--fg-faint);min-width:26px}
+.toc-list a:hover{background:var(--line)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,10 +446,10 @@
   </svg>
 </div>
 
-<a class="pdf-btn" href="planejamento-novo-ciclo-2027.pdf" download>↓ Baixar PDF</a>
+<div class="top-actions"><button class="pdf-btn ghost" id="tocOpen" type="button">☰ Sumário</button><a class="pdf-btn" href="planejamento-novo-ciclo-2027.pdf" download>↓ Baixar PDF</a></div>
+<div class="toc-pop" id="tocPop" hidden><div class="toc-box"><div class="toc-head"><span>Sumário</span><button type="button" id="tocClose" aria-label="Fechar">✕</button></div><div class="toc-list"><a href="#resumo" data-go="resumo"><span>01</span>Resumo executivo</a><a href="#instagram" data-go="instagram"><span>02</span>Instagram no ano</a><a href="#facebook" data-go="facebook"><span>03</span>Facebook no ano</a><a href="#site" data-go="site"><span>04</span>Site e loja no ano</a><a href="#mes-site" data-go="mes-site"><span>05</span>Site · últimos 30 dias</a><a href="#midia" data-go="midia"><span>06</span>Mídia paga</a><a href="#execucao" data-go="execucao"><span>07</span>Execução no Asana</a><a href="#linha" data-go="linha"><span>08</span>Linha do tempo 2026</a><a href="#mes" data-go="mes"><span>09</span>Últimos 30 dias</a><a href="#porque" data-go="porque"><span>10</span>Por que a agência</a><a href="#atencao" data-go="atencao"><span>11</span>Pontos de atenção</a><a href="#plano" data-go="plano"><span>12</span>Planejamento 2027</a><a href="#decisoes" data-go="decisoes"><span>13</span>Decisões</a></div></div></div>
 <nav class="dots" id="dots">
   <button data-target="hero"><span class="dot"></span></button>
-  <button data-target="sumario"><span class="dot"></span></button>
   <button data-target="resumo"><span class="dot"></span></button>
   <button data-target="instagram"><span class="dot"></span></button>
   <button data-target="facebook"><span class="dot"></span></button>
@@ -467,14 +478,6 @@
   <div class="swipe-cue">deslize <span class="chev"><span></span><span></span><span></span></span></div>
 </section>
 
-<section class="screen content" id="sumario">
-  <div class="inner">
-    <div class="kicker reveal"><span class="kn">00</span><span class="kt">Sumário</span></div>
-    <h2 class="heading reveal d1">O que este relatório mostra</h2>
-    <p class="dek reveal d1">Ano de 2026 (1/1 a 15/12) e últimos 30 dias (16/11 a 15/12).</p>
-    <div class="toc-grid reveal d2"><a href="#resumo" data-go="resumo"><span>01</span>Resumo executivo</a><a href="#instagram" data-go="instagram"><span>02</span>Instagram no ano</a><a href="#facebook" data-go="facebook"><span>03</span>Facebook no ano</a><a href="#site" data-go="site"><span>04</span>Site e loja no ano</a><a href="#mes-site" data-go="mes-site"><span>05</span>Site · últimos 30 dias</a><a href="#midia" data-go="midia"><span>06</span>Mídia paga</a><a href="#execucao" data-go="execucao"><span>07</span>Execução no Asana</a><a href="#linha" data-go="linha"><span>08</span>Linha do tempo 2026</a><a href="#mes" data-go="mes"><span>09</span>Últimos 30 dias</a><a href="#porque" data-go="porque"><span>10</span>Por que a agência</a><a href="#atencao" data-go="atencao"><span>11</span>Pontos de atenção</a><a href="#plano" data-go="plano"><span>12</span>Planejamento 2027</a><a href="#decisoes" data-go="decisoes"><span>13</span>Decisões</a></div>
-  </div>
-</section>
 
 <section class="screen content" id="resumo">
   <div class="inner">
@@ -698,3 +701,4 @@ window.addEventListener('resize',fitEmbeds);fitEmbeds();
 </script>
 
 <script>document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});});});</script>
+<script>(function(){var p=document.getElementById('tocPop');document.getElementById('tocOpen').onclick=function(){p.hidden=false};document.getElementById('tocClose').onclick=function(){p.hidden=true};p.addEventListener('click',function(e){if(e.target===p)p.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')p.hidden=true});p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){p.hidden=true})});})();</script>
